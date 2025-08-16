@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>My YT Music</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎵 My YT Music</h1>
+      <p class="sub">Search → Add → Play</p>
+    </header>
+
+    <!-- 🔍 Search box -->
+    <section class="controls">
+      <input id="searchInput" placeholder="Search for songs..." />
+      <button id="searchBtn">Search</button>
+    </section>
+
+    <!-- Search results -->
+    <section id="results" class="results"></section>
+
+    <!-- Now playing -->
+    <section class="now">
+      <img id="nowThumb" class="thumb" alt="Now Playing" />
+      <div class="meta">
+        <div id="nowTitle" class="title">Nothing playing</div>
+        <div class="actions">
+          <button id="prevBtn">⏮</button>
+          <button id="playPauseBtn">▶</button>
+          <button id="nextBtn">⏭</button>
+          <button id="shuffleBtn">🔀</button>
+          <button id="repeatBtn">🔁</button>
+          <button id="addBtn2">➕</button>
+        </div>
+        <input id="seek" type="range" min="0" max="100" value="0" />
+   
+      </div>
+      <audio id="player" crossorigin="anonymous"></audio>
+    </section>
+
+    <!-- Playlist -->
+ <!-- Playlist + Tabs -->
+<section class="tabs">
+  <div class="tab-buttons">
+    <button class="tab-btn active" data-tab="playlistTab">Playlist</button>
+    <button class="tab-btn" data-tab="upNextTab">Up Next</button>
+    <button class="tab-btn" data-tab="lyricsTab">Lyrics</button>
+  </div>
+
+  <div class="tab-contents">
+    <div id="playlistTab" class="tab-content active">
+      <ul id="list"></ul>
+      <div class="tips">Tip: Right-click an item to remove.</div>
+    </div>
+
+    <div id="upNextTab" class="tab-content">
+      <ul id="nextList"></ul>
+    </div>
+
+    <div id="lyricsTab" class="tab-content">
+      <p>No lyrics available yet.</p>
+    </div>
+  </div>
+</section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

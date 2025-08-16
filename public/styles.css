@@ -1,0 +1,176 @@
+body {
+  background:#0b1220;
+  color:#fff;
+  font-family: "Poppins", sans-serif;
+  margin:0;
+}
+
+.app {
+  max-width:600px;
+  margin:auto;
+  padding:15px;
+}
+
+header { text-align:center; margin-bottom:15px; }
+h1 { margin:0; font-size:1.8rem; }
+.sub { color:#aaa; font-size:0.9rem; }
+
+/* Search */
+.controls { display:flex; gap:8px; margin-bottom:12px; }
+.controls input { flex:1; padding:12px; border-radius:8px; border:none; font-size:1rem; }
+.controls button { padding:0 15px; background:#1b64f2; color:#fff; border:none; border-radius:8px; font-size:0.95rem; cursor:pointer; }
+
+/* Results */
+.results { display:flex; flex-direction:column; gap:10px; margin-bottom:15px; }
+.result { display:flex; align-items:center; justify-content:space-between; background:#162040; padding:10px; border-radius:10px; cursor:pointer; transition:0.2s; }
+.result:hover { background:#1e2a4d; }
+.result img { width:55px; height:55px; border-radius:8px; object-fit:cover; margin-right:10px; }
+.result .info { flex:1; font-size:0.95rem; }
+.result button.add-btn {
+  background:#1b64f2;
+  border:none;
+  color:white;
+  font-size:18px;
+  border-radius:50%;
+  width:30px; height:30px;
+  cursor:pointer;
+}
+
+/* Now playing */
+.now {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:12px;
+  margin-bottom:20px;
+  background:#111b35;
+  padding:15px;
+  border-radius:12px;
+}
+.thumb { width:160px; height:160px; border-radius:12px; object-fit:cover; }
+.title { font-size:1rem; font-weight:500; }
+.actions { display:flex; gap:18px; justify-content:center; font-size:1.3rem; }
+.actions button { background:none; border:none; color:#fff; cursor:pointer; font-size:1.4rem; }
+input[type=range] { width:100%; }
+.volrow { display:flex; align-items:center; gap:10px; }
+
+/* Playlist */
+.playlist h2 { margin:10px 0; font-size:1.2rem; }
+.playlist ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.playlist li {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  background:#162040;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:0.9rem;
+}
+.playlist li.active { outline:2px solid #1b64f2; }
+.playlist img { width:45px; height:45px; border-radius:6px; object-fit:cover; }
+.tips { font-size:0.8rem; color:#aaa; text-align:center; margin-top:8px; }
+
+/* Mobile */
+@media (max-width:500px){
+  h1 { font-size:1.5rem; }
+  .thumb { width:120px; height:120px; }
+  .actions { gap:12px; }
+  .actions button { font-size:1.2rem; }
+  .controls button { padding:0 12px; }
+}
+.tabs {
+  margin-top:20px;
+  background:#111b35;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.tab-buttons {
+  display:flex;
+  background:#162040;
+}
+.tab-buttons button {
+  flex:1;
+  padding:10px;
+  border:none;
+  background:#162040;
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+}
+.tab-buttons button.active {
+  background:#1b64f2;
+}
+
+.tab-content { display:none; padding:10px; }
+.tab-content.active { display:block; }
+
+.tab-content ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.tab-content li {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:8px;
+  background:#162040;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.tab-content li img { width:45px; height:45px; border-radius:6px; object-fit:cover; }
+.actions button#playPauseBtn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f6cf5, #1b64f2);
+  color: white;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.actions button#playPauseBtn:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #5f7ef7, #2860ff);
+}
+
+.actions button.loading::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.actions button:not(#playPauseBtn) {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #1b64f2;
+  color: white;
+  font-size: 1.3rem;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.actions button:not(#playPauseBtn):hover {
+  transform: scale(1.1);
+  background: #2860ff;
+}
